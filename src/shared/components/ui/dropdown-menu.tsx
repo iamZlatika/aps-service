@@ -6,9 +6,62 @@ import { Check, ChevronRight, Circle } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
 
-const DropdownMenu = DropdownMenuPrimitive.Root;
+const ToggleMenuContext = React.createContext<() => void>(() => {});
 
-const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+const DropdownMenu = ({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>) => {
+  const [innerOpen, setInnerOpen] = React.useState(defaultOpen);
+  const isOpen = open ?? innerOpen;
+
+  const handleOpenChange = (next: boolean) => {
+    setInnerOpen(next);
+    onOpenChange?.(next);
+  };
+
+  return (
+    <ToggleMenuContext.Provider value={() => handleOpenChange(!isOpen)}>
+      <DropdownMenuPrimitive.Root
+        {...props}
+        open={isOpen}
+        onOpenChange={handleOpenChange}
+      />
+    </ToggleMenuContext.Provider>
+  );
+};
+
+// Radix opens the menu on pointerdown, so a swipe that starts on a trigger
+// opens it. For touch and pen we open on click instead: the browser does not
+// fire it when the gesture turns into a scroll.
+const DropdownMenuTrigger = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>
+>(({ onPointerDown, onClick, ...props }, ref) => {
+  const toggle = React.useContext(ToggleMenuContext);
+  const opensOnClickRef = React.useRef(false);
+
+  return (
+    <DropdownMenuPrimitive.Trigger
+      ref={ref}
+      {...props}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        opensOnClickRef.current = event.pointerType !== "mouse";
+        // Makes Radix skip its own open-on-pointerdown handler.
+        if (opensOnClickRef.current) event.preventDefault();
+      }}
+      onClick={(event) => {
+        onClick?.(event);
+        if (opensOnClickRef.current) toggle();
+        opensOnClickRef.current = false;
+      }}
+    />
+  );
+});
+DropdownMenuTrigger.displayName = DropdownMenuPrimitive.Trigger.displayName;
 
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 
