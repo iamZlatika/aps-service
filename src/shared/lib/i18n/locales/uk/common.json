@@ -114,8 +114,11 @@
       "outsourcers": "Аутсорсери",
       "locations": "Локації",
       "bank_cards": "Банківські картки",
-      "price_list": "Прайс-лист"
-    }
+      "price_list": "Прайс-лист",
+      "warehouse_categories": "Категорії складу",
+      "storage_places": "Місця зберігання"
+    },
+    "warehouse": "Склад"
   },
   "errors": {
     "unknown": "Невідома помилка",
@@ -242,7 +245,14 @@
     "finance": "Фінанси",
     "withdrawalRequests": "Запити на виплату",
     "integrations": "Інтеграції",
-    "quickOrders": "Продажі"
+    "quickOrders": "Продажі",
+    "warehouse": "Склад",
+    "showcase": "Вітрина",
+    "supplies": "Розхідники",
+    "donors": "Донори",
+    "parts": "Запчастини",
+    "warehouseCategories": "Категорії складу",
+    "storagePlaces": "Місця зберігання"
   },
   "profile": {
     "settings": "Налаштування профілю",
@@ -267,7 +277,8 @@
         "quick_orders": "Продажі",
         "referrals": "Реферали",
         "statistics": "Статистика",
-        "banking": "Банкінг"
+        "banking": "Банкінг",
+        "warehouse": "Склад"
       },
       "orders_view": "Перегляд",
       "orders_manage": "Управління",
@@ -290,7 +301,8 @@
       "dictionaries_locations_manage": "Локації (ред.)",
       "dictionaries_price_list_manage": "Прайс-лист (ред.)",
       "statistics_view": "Перегляд",
-      "banking_view": "Перегляд"
+      "banking_view": "Перегляд",
+      "warehouse_manage": "Управління"
     },
     "master_rate": "Ставка співробітника",
     "services_percent": "Відсоток за послуги",
@@ -814,6 +826,11 @@
         "in_progress": "В роботі",
         "with_partners": "У партнерів"
       }
+    },
+    "headerHints": {
+      "forCustomer": "Нове замовлення для цього ж клієнта",
+      "forDevice": "Нове замовлення з тими самими даними клієнта й пристрою",
+      "documents": "Квитанції та акти по цьому замовленню"
     }
   },
   "works": {
@@ -1246,6 +1263,212 @@
       "paid_out": "Виплачено",
       "balance": "Баланс (заявка+рахунок)",
       "available": "Доступно (рахунок)"
+    }
+  },
+  "warehouse": {
+    "tabs": {
+      "showcase": "Вітрина",
+      "supplies": "Розхідники",
+      "donors": "Донори"
+    },
+    "donorsView": {
+      "donors": "Донори",
+      "parts": "Запчастини"
+    },
+    "kinds": {
+      "showcase": "Вітрина",
+      "supply": "Розхідник"
+    },
+    "sources": {
+      "showcase": "Вітрина",
+      "supply": "Розхідник",
+      "donor_part": "Донор"
+    },
+    "units": {
+      "piece": "шт",
+      "ml": "мл",
+      "g": "г",
+      "pack": "уп"
+    },
+    "reasons": {
+      "purchase": "Прихід",
+      "sale": "Продаж",
+      "order": "Замовлення",
+      "writeoff": "Списання",
+      "correction": "Коригування",
+      "return": "Повернення"
+    },
+    "noLocation": "без офісу",
+    "noCategory": "Без категорії",
+    "filters": {
+      "allCategories": "Усі категорії",
+      "allLocations": "Усі офіси",
+      "clear": "Скинути фільтр"
+    },
+    "table": {
+      "id": "№",
+      "photo": "Фото",
+      "name": "Назва",
+      "category": "Категорія",
+      "price": "Ціна",
+      "purchasePrice": "Закупка",
+      "quantity": "Залишок",
+      "storagePlace": "Де лежить",
+      "device": "Пристрій",
+      "status": "Статус",
+      "location": "Офіс",
+      "partsCount": "Запчастин",
+      "donor": "Донор"
+    },
+    "item": {
+      "create": "Нова позиція",
+      "edit": "Редагувати позицію",
+      "fields": {
+        "category": "Категорія",
+        "name": "Назва",
+        "price": "Ціна продажу",
+        "purchasePrice": "Закупка",
+        "supplier": "Постачальник",
+        "orderUrl": "Посилання «Докупити»",
+        "unit": "Одиниця"
+      },
+      "purchasePriceHint": "Заповніть закупку — інакше маржа й комісія майстра рахуватимуться від повної ціни",
+      "successCreate": "Позицію створено",
+      "successUpdate": "Позицію оновлено",
+      "deleteTitle": "Видалити позицію?",
+      "deleteDescription": "Позиція зникне зі складу. Історія замовлень не зміниться.",
+      "stocks": "Залишки по офісах",
+      "total": "Усього",
+      "movements": "Історія рухів",
+      "noMovements": "Рухів поки немає",
+      "buyMore": "Докупити",
+      "sell": "Продати",
+      "notFound": "Позицію не знайдено"
+    },
+    "photo": {
+      "upload": "Завантажити фото",
+      "replace": "Замінити фото",
+      "success": "Фото оновлено"
+    },
+    "stock": {
+      "title": "Рух залишку",
+      "purchase": "Прихід",
+      "writeoff": "Списати",
+      "correction": "Коригування",
+      "location": "Офіс",
+      "quantity": "Кількість",
+      "correctionHint": "Зі знаком: +5 додасть, -2 прибере",
+      "note": "Коментар",
+      "notePlaceholders": {
+        "purchase": "Накладна №17, привіз Сергій",
+        "writeoff": "Витратили на ремонт №432",
+        "correction": "Перерахунок, знайшли 2 зайвих"
+      },
+      "nonZero": "Кількість не може бути 0",
+      "success": "Залишок оновлено",
+      "irreversible": "Рух не можна видалити — якщо помилились, зробіть зустрічний.",
+      "order": "Замовлення #{{id}}",
+      "quickOrder": "Продаж #{{id}}"
+    },
+    "donor": {
+      "create": "Новий донор",
+      "edit": "Редагувати донора",
+      "fields": {
+        "manufacturer": "Бренд",
+        "deviceType": "Тип пристрою",
+        "deviceModel": "Модель",
+        "origin": "Звідки",
+        "originPlaceholder": "Купили мертвяка на OLX / Залишився від клієнта замість оплати діагностики / Купили у клієнта / Приніс кент",
+        "supplier": "Постачальник",
+        "acquisitionCost": "Скільки віддали",
+        "storagePlace": "Місце зберігання",
+        "location": "Офіс",
+        "note": "Коментар"
+      },
+      "successCreate": "Донора створено",
+      "successUpdate": "Донора оновлено",
+      "parts": "Запчастини",
+      "noParts": "Запчастин поки немає",
+      "addPart": "Додати запчастину",
+      "sourceOrder": "Із замовлення",
+      "soldInOrder": "Продано в замовленні",
+      "unnamed": "Донор #{{id}}",
+      "dispose": "Списати",
+      "disposeTitle": "Списати донора?",
+      "disposeDescription": "Донора та його доступні запчастини буде списано, донор зникне зі складу.",
+      "disposeSuccess": "Донора списано"
+    },
+    "part": {
+      "create": "Нова запчастина",
+      "edit": "Редагувати запчастину",
+      "fields": {
+        "donor": "Донор",
+        "category": "Категорія",
+        "name": "Назва",
+        "namePlaceholder": "Якщо порожньо — покажемо назву категорії",
+        "storagePlace": "Місце зберігання",
+        "location": "Офіс",
+        "note": "Коментар"
+      },
+      "successCreate": "Запчастину створено",
+      "successUpdate": "Запчастину оновлено",
+      "deleteTitle": "Видалити запчастину?",
+      "deleteDescription": "Запчастину буде видалено зі складу.",
+      "withoutDonor": "Без донора"
+    },
+    "picker": {
+      "warehouse": "Зі складу",
+      "manual": "Вручну",
+      "searchPlaceholder": "Назва або категорія",
+      "empty": "Нічого не знайдено",
+      "enterManually": "Вписати вручну",
+      "inStock": "Залишок",
+      "change": "Вибрати інше",
+      "partUnavailable": "Ця запчастина вже недоступна",
+      "partQuantityHint": "Запчастина донора завжди продається поштучно",
+      "readOnlyHint": "Назва й закупка беруться з картки складу",
+      "sourceFilters": {
+        "showcase": "Вітрина",
+        "supply": "Розхідники",
+        "donor_part": "Запчастини"
+      },
+      "fromDonor": "з {{donor}}"
+    },
+    "badges": {
+      "warehouse": "Склад",
+      "donor": "Донор",
+      "wholeDonor": "Цілий донор"
+    },
+    "orderActions": {
+      "toDonor": "У донори",
+      "toDonorTitle": "Розібрати пристрій на запчастини",
+      "toDonorDescription": "З даних замовлення буде створено донора без запчастин.",
+      "noLocation": "У донори: спочатку вкажіть офіс замовлення",
+      "toDonorSuccess": "Донора створено",
+      "toDonorHint": "У донори: залишити апарат клієнта в майстерні — піде на склад донорів",
+      "sellDonor": "Продати донора",
+      "sellDonorHint": "Продати донора: цілий донор зі складу стане товаром у цьому замовленні",
+      "sellDonorDescription": "Назва й закупка візьмуться з картки донора. Донор піде зі складу разом із запчастинами; якщо видалити рядок із замовлення — повернеться.",
+      "donor": "Донор",
+      "sellPrice": "Ціна продажу",
+      "manager": "Виконавець",
+      "sellDonorConfirm": "Продати",
+      "sellDonorSuccess": "Донора додано в замовлення"
+    },
+    "search": {
+      "items": "Пошук за назвою або категорією",
+      "donors": "Бренд, модель, звідки, місце зберігання…",
+      "parts": "Назва, категорія, місце, донор…"
+    },
+    "categories": {
+      "kinds": {
+        "showcase": "Товари вітрини",
+        "supply": "Розхідники",
+        "part": "Запчастини"
+      }
+    },
+    "storagePlaces": {
+      "noLocation": "Без офісу (загальне)"
     }
   }
 }

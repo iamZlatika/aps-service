@@ -38,12 +38,19 @@ const SEGMENT_LABELS: Record<string, string> = {
   products: "breadcrumbs.products",
   locations: "breadcrumbs.locations",
   "price-list": "breadcrumbs.priceList",
+  "warehouse-categories": "breadcrumbs.warehouseCategories",
+  "storage-places": "breadcrumbs.storagePlaces",
   billing: "breadcrumbs.billing",
   balances: "breadcrumbs.balances",
   transactions: "breadcrumbs.transactions",
   "withdrawal-requests": "breadcrumbs.withdrawalRequests",
   integrations: "breadcrumbs.integrations",
   "quick-orders": "breadcrumbs.quickOrders",
+  warehouse: "breadcrumbs.warehouse",
+  showcase: "breadcrumbs.showcase",
+  supplies: "breadcrumbs.supplies",
+  donors: "breadcrumbs.donors",
+  parts: "breadcrumbs.parts",
 };
 
 export const Breadcrumbs = () => {

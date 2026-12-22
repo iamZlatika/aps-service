@@ -117,8 +117,11 @@
       "price_list": "Прайс-лист",
       "accessories_page": {
         "title": "Комплектации"
-      }
-    }
+      },
+      "warehouse_categories": "Категории склада",
+      "storage_places": "Места хранения"
+    },
+    "warehouse": "Склад"
   },
   "errors": {
     "unknown": "Неизвестная ошибка",
@@ -245,7 +248,14 @@
     "finance": "Финансы",
     "withdrawalRequests": "Запросы на выплату",
     "integrations": "Интеграции",
-    "quickOrders": "Продажи"
+    "quickOrders": "Продажи",
+    "warehouse": "Склад",
+    "showcase": "Витрина",
+    "supplies": "Расходники",
+    "donors": "Доноры",
+    "parts": "Запчасти",
+    "warehouseCategories": "Категории склада",
+    "storagePlaces": "Места хранения"
   },
   "profile": {
     "settings": "Настройки профиля",
@@ -270,7 +280,8 @@
         "quick_orders": "Продажи",
         "referrals": "Рефералы",
         "statistics": "Статистика",
-        "banking": "Банкинг"
+        "banking": "Банкинг",
+        "warehouse": "Склад"
       },
       "orders_view": "Просмотр",
       "orders_manage": "Управление",
@@ -293,7 +304,8 @@
       "dictionaries_locations_manage": "Локации (ред.)",
       "dictionaries_price_list_manage": "Прайс-лист (ред.)",
       "statistics_view": "Просмотр",
-      "banking_view": "Просмотр"
+      "banking_view": "Просмотр",
+      "warehouse_manage": "Управление"
     },
     "master_rate": "Ставка сотрудника",
     "services_percent": "Процент за услуги",
@@ -816,6 +828,11 @@
         "in_progress": "В работе",
         "with_partners": "У партнеров"
       }
+    },
+    "headerHints": {
+      "forCustomer": "Новый заказ для этого же клиента",
+      "forDevice": "Новый заказ с теми же данными клиента и устройства",
+      "documents": "Квитанции и акты по этому заказу"
     }
   },
   "works": {
@@ -1248,6 +1265,212 @@
       "paid_out": "Выплачено",
       "balance": "Баланс (заявка+счет)",
       "available": "Доступно (счет)"
+    }
+  },
+  "warehouse": {
+    "tabs": {
+      "showcase": "Витрина",
+      "supplies": "Расходники",
+      "donors": "Доноры"
+    },
+    "donorsView": {
+      "donors": "Доноры",
+      "parts": "Запчасти"
+    },
+    "kinds": {
+      "showcase": "Витрина",
+      "supply": "Расходник"
+    },
+    "sources": {
+      "showcase": "Витрина",
+      "supply": "Расходник",
+      "donor_part": "Донор"
+    },
+    "units": {
+      "piece": "шт",
+      "ml": "мл",
+      "g": "г",
+      "pack": "уп"
+    },
+    "reasons": {
+      "purchase": "Приход",
+      "sale": "Продажа",
+      "order": "Заказ",
+      "writeoff": "Списание",
+      "correction": "Корректировка",
+      "return": "Возврат"
+    },
+    "noLocation": "без офиса",
+    "noCategory": "Без категории",
+    "filters": {
+      "allCategories": "Все категории",
+      "allLocations": "Все офисы",
+      "clear": "Сбросить фильтр"
+    },
+    "table": {
+      "id": "№",
+      "photo": "Фото",
+      "name": "Название",
+      "category": "Категория",
+      "price": "Цена",
+      "purchasePrice": "Закупка",
+      "quantity": "Остаток",
+      "storagePlace": "Где лежит",
+      "device": "Устройство",
+      "status": "Статус",
+      "location": "Офис",
+      "partsCount": "Запчастей",
+      "donor": "Донор"
+    },
+    "item": {
+      "create": "Новая позиция",
+      "edit": "Редактировать позицию",
+      "fields": {
+        "category": "Категория",
+        "name": "Название",
+        "price": "Цена продажи",
+        "purchasePrice": "Закупка",
+        "supplier": "Поставщик",
+        "orderUrl": "Ссылка «Докупить»",
+        "unit": "Единица"
+      },
+      "purchasePriceHint": "Заполните закупку — иначе маржа и комиссия мастера будут считаться от полной цены",
+      "successCreate": "Позиция создана",
+      "successUpdate": "Позиция обновлена",
+      "deleteTitle": "Удалить позицию?",
+      "deleteDescription": "Позиция исчезнет из склада. История заказов не изменится.",
+      "stocks": "Остатки по офисам",
+      "total": "Всего",
+      "movements": "История движений",
+      "noMovements": "Движений пока нет",
+      "buyMore": "Докупить",
+      "sell": "Продать",
+      "notFound": "Позиция не найдена"
+    },
+    "photo": {
+      "upload": "Загрузить фото",
+      "replace": "Заменить фото",
+      "success": "Фото обновлено"
+    },
+    "stock": {
+      "title": "Движение остатка",
+      "purchase": "Приход",
+      "writeoff": "Списать",
+      "correction": "Корректировка",
+      "location": "Офис",
+      "quantity": "Количество",
+      "correctionHint": "Со знаком: +5 добавит, -2 уберёт",
+      "note": "Комментарий",
+      "notePlaceholders": {
+        "purchase": "Накладная №17, привёз Сергей",
+        "writeoff": "Потратили на ремонт №432",
+        "correction": "Пересчёт, нашли 2 лишних"
+      },
+      "nonZero": "Количество не может быть 0",
+      "success": "Остаток обновлён",
+      "irreversible": "Движение нельзя удалить — при ошибке сделайте встречное.",
+      "order": "Заказ #{{id}}",
+      "quickOrder": "Продажа #{{id}}"
+    },
+    "donor": {
+      "create": "Новый донор",
+      "edit": "Редактировать донора",
+      "fields": {
+        "manufacturer": "Бренд",
+        "deviceType": "Тип устройства",
+        "deviceModel": "Модель",
+        "origin": "Откуда",
+        "originPlaceholder": "Купили мертвяка на OLX / Остался от клиента вместо оплаты диагностики / Купили у клиента / Принёс знакомый",
+        "supplier": "Поставщик",
+        "acquisitionCost": "Сколько отдали",
+        "storagePlace": "Место хранения",
+        "location": "Офис",
+        "note": "Комментарий"
+      },
+      "successCreate": "Донор создан",
+      "successUpdate": "Донор обновлён",
+      "parts": "Запчасти",
+      "noParts": "Запчастей пока нет",
+      "addPart": "Добавить запчасть",
+      "sourceOrder": "Из заказа",
+      "soldInOrder": "Продан в заказе",
+      "unnamed": "Донор #{{id}}",
+      "dispose": "Списать",
+      "disposeTitle": "Списать донора?",
+      "disposeDescription": "Донор и его доступные запчасти будут списаны, донор исчезнет со склада.",
+      "disposeSuccess": "Донор списан"
+    },
+    "part": {
+      "create": "Новая запчасть",
+      "edit": "Редактировать запчасть",
+      "fields": {
+        "donor": "Донор",
+        "category": "Категория",
+        "name": "Название",
+        "namePlaceholder": "Если пусто — покажем название категории",
+        "storagePlace": "Место хранения",
+        "location": "Офис",
+        "note": "Комментарий"
+      },
+      "successCreate": "Запчасть создана",
+      "successUpdate": "Запчасть обновлена",
+      "deleteTitle": "Удалить запчасть?",
+      "deleteDescription": "Запчасть будет удалена со склада.",
+      "withoutDonor": "Без донора"
+    },
+    "picker": {
+      "warehouse": "Со склада",
+      "manual": "Вручную",
+      "searchPlaceholder": "Название или категория",
+      "empty": "Ничего не найдено",
+      "enterManually": "Вписать вручную",
+      "inStock": "Остаток",
+      "change": "Выбрать другое",
+      "partUnavailable": "Эта запчасть уже недоступна",
+      "partQuantityHint": "Запчасть донора всегда продаётся поштучно",
+      "readOnlyHint": "Название и закупка берутся из карточки склада",
+      "sourceFilters": {
+        "showcase": "Витрина",
+        "supply": "Расходники",
+        "donor_part": "Запчасти"
+      },
+      "fromDonor": "из {{donor}}"
+    },
+    "badges": {
+      "warehouse": "Склад",
+      "donor": "Донор",
+      "wholeDonor": "Целый донор"
+    },
+    "orderActions": {
+      "toDonor": "В доноры",
+      "toDonorTitle": "Разобрать устройство на запчасти",
+      "toDonorDescription": "Из данных заказа будет создан донор без запчастей.",
+      "noLocation": "В доноры: сначала укажите офис заказа",
+      "toDonorSuccess": "Донор создан",
+      "toDonorHint": "В доноры: оставить аппарат клиента в мастерской — уйдёт на склад доноров",
+      "sellDonor": "Продать донора",
+      "sellDonorHint": "Продать донора: целый донор со склада станет товаром в этом заказе",
+      "sellDonorDescription": "Название и закупка возьмутся из карточки донора. Донор уйдёт со склада вместе с запчастями; если удалить строку из заказа — вернётся.",
+      "donor": "Донор",
+      "sellPrice": "Цена продажи",
+      "manager": "Исполнитель",
+      "sellDonorConfirm": "Продать",
+      "sellDonorSuccess": "Донор добавлен в заказ"
+    },
+    "search": {
+      "items": "Поиск по названию или категории",
+      "donors": "Бренд, модель, откуда, место хранения…",
+      "parts": "Название, категория, место, донор…"
+    },
+    "categories": {
+      "kinds": {
+        "showcase": "Товары витрины",
+        "supply": "Расходники",
+        "part": "Запчасти"
+      }
+    },
+    "storagePlaces": {
+      "noLocation": "Без офиса (общее)"
     }
   }
 }
