@@ -6,7 +6,7 @@ import { useAuth } from "@/features/auth/hooks/useAuth.ts";
 import {
   AuthorCell,
   RatingCell,
-  StatusBadge,
+  ReviewStatusBadge,
 } from "@/features/reviews/components/ReviewCells.tsx";
 import { ReviewRowActions } from "@/features/reviews/components/ReviewRowActions.tsx";
 import { useReviewLocations } from "@/features/reviews/hooks/useReviewLocations.ts";
@@ -74,7 +74,7 @@ export const ReviewDetailsDialog = ({
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <AuthorCell review={review} />
-            <StatusBadge status={review.status} />
+            <ReviewStatusBadge status={review.status} />
           </div>
 
           <div className="flex items-center gap-3">
@@ -144,7 +144,7 @@ export const ReviewDetailsDialog = ({
 
           {can(ABILITIES.REVIEWS_MANAGE) && (
             <div className="border-t pt-3">
-              <ReviewRowActions review={review} onDone={onClose} />
+              <ReviewRowActions review={review} showLabels onDone={onClose} />
             </div>
           )}
         </div>

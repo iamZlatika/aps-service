@@ -1,21 +1,29 @@
+import { Check, EyeOff, Pencil, Reply, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { ReviewActionButton } from "@/features/reviews/components/ReviewActionButton.tsx";
 import { ReviewDeleteReplyDialog } from "@/features/reviews/components/ReviewDeleteReplyDialog.tsx";
 import { ReviewHideDialog } from "@/features/reviews/components/ReviewHideDialog.tsx";
 import { ReviewPublishDialog } from "@/features/reviews/components/ReviewPublishDialog.tsx";
 import { ReviewReplyDialog } from "@/features/reviews/components/ReviewReplyDialog.tsx";
 import { useReviewActions } from "@/features/reviews/hooks/useReviewActions.ts";
 import type { Review } from "@/features/reviews/types.ts";
-import { Button } from "@/shared/components/ui/button.tsx";
+import { cn } from "@/shared/lib/utils.ts";
 import { REVIEW_STATUSES } from "@/shared/types.ts";
 
 interface ReviewRowActionsProps {
   review: Review;
+  /** Icons with hints in the table, icons with text in the review card. */
+  showLabels?: boolean;
   onDone?: () => void;
 }
 
-export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
+export const ReviewRowActions = ({
+  review,
+  showLabels = false,
+  onDone,
+}: ReviewRowActionsProps) => {
   const { t } = useTranslation();
   const { isPending } = useReviewActions();
   const [isReplying, setIsReplying] = useState(false);
@@ -24,57 +32,53 @@ export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
   const [isPublishing, setIsPublishing] = useState(false);
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button
-        size="sm"
-        variant="outline"
-        disabled={isPending}
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsReplying(true);
-        }}
-      >
-        {review.replyText === null
-          ? t("reviews.actions.reply")
-          : t("reviews.actions.edit_reply")}
-      </Button>
-      {review.replyText !== null && (
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={isPending}
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsDeleting(true);
-          }}
-        >
-          {t("reviews.actions.delete_reply")}
-        </Button>
+    <div
+      className={cn(
+        "flex items-center",
+        showLabels ? "flex-wrap gap-2" : "gap-1",
       )}
+    >
       {review.status === REVIEW_STATUSES.PENDING && (
-        <Button
-          size="sm"
+        <ReviewActionButton
+          label={t("reviews.actions.publish")}
+          icon={Check}
+          tone="green"
+          showLabel={showLabels}
           disabled={isPending}
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsPublishing(true);
-          }}
-        >
-          {t("reviews.actions.publish")}
-        </Button>
+          onClick={() => setIsPublishing(true)}
+        />
+      )}
+      <ReviewActionButton
+        label={
+          review.replyText === null
+            ? t("reviews.actions.reply")
+            : t("reviews.actions.edit_reply")
+        }
+        icon={review.replyText === null ? Reply : Pencil}
+        tone="blue"
+        showLabel={showLabels}
+        disabled={isPending}
+        onClick={() => setIsReplying(true)}
+      />
+      {review.replyText !== null && (
+        <ReviewActionButton
+          label={t("reviews.actions.delete_reply")}
+          icon={Trash2}
+          tone="red"
+          showLabel={showLabels}
+          disabled={isPending}
+          onClick={() => setIsDeleting(true)}
+        />
       )}
       {review.status !== REVIEW_STATUSES.HIDDEN && (
-        <Button
-          size="sm"
-          variant="destructive"
+        <ReviewActionButton
+          label={t("reviews.actions.hide")}
+          icon={EyeOff}
+          tone="red"
+          showLabel={showLabels}
           disabled={isPending}
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsHiding(true);
-          }}
-        >
-          {t("reviews.actions.hide")}
-        </Button>
+          onClick={() => setIsHiding(true)}
+        />
       )}
       {isDeleting && (
         <div onClick={(e) => e.stopPropagation()}>

@@ -94,7 +94,11 @@ export const ReviewReplyDialog = ({
             <Button type="button" variant="outline" onClick={onClose}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" disabled={isPending}>
+            <Button
+              type="submit"
+              className="bg-green-600 hover:bg-green-700 text-white"
+              disabled={isPending}
+            >
               {t("reviews.reply_dialog.submit")}
             </Button>
           </DialogFooter>

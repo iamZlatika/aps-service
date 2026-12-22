@@ -1486,10 +1486,12 @@
       "reply": "Відповідь"
     },
     "filters": {
-      "status": "Статус",
-      "rating": "Оцінка",
-      "has_reply": "Відповідь",
-      "location": "Філія"
+      "all_statuses": "Усі статуси",
+      "all_ratings": "Усі оцінки",
+      "all_replies": "Усі відповіді",
+      "with_reply": "З відповіддю",
+      "without_reply": "Без відповіді",
+      "all_locations": "Усі філії"
     },
     "reply": {
       "yes": "Є",

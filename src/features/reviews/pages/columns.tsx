@@ -3,7 +3,7 @@ import {
   LocationCell,
   RatingCell,
   ReplyCell,
-  StatusBadge,
+  ReviewStatusBadge,
 } from "@/features/reviews/components/ReviewCells.tsx";
 import type { Review } from "@/features/reviews/types.ts";
 import { formatDateTime } from "@/shared/lib/utils.ts";
@@ -62,7 +62,9 @@ export function buildReviewColumns(): ColumnConfig<Review>[] {
       field: "status",
       labelKey: "reviews.table.status",
       sortable: false,
-      renderCell: (value) => <StatusBadge status={value as ReviewStatus} />,
+      renderCell: (value) => (
+        <ReviewStatusBadge status={value as ReviewStatus} />
+      ),
     },
     {
       key: "replyText",

@@ -2,25 +2,22 @@ import { Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useReviewLocations } from "@/features/reviews/hooks/useReviewLocations.ts";
+import { REVIEW_STATUS_COLORS } from "@/features/reviews/lib/constants.ts";
 import type { Review } from "@/features/reviews/types.ts";
-import { Badge } from "@/shared/components/ui/badge.tsx";
-import { REVIEW_STATUSES, type ReviewStatus } from "@/shared/types.ts";
+import { StatusBadge } from "@/shared/components/common/StatusBadge.tsx";
+import { cn } from "@/shared/lib/utils.ts";
+import { type ReviewStatus } from "@/shared/types.ts";
 
 const STARS = [1, 2, 3, 4, 5] as const;
 
-const STATUS_VARIANTS = {
-  [REVIEW_STATUSES.PENDING]: "secondary",
-  [REVIEW_STATUSES.PUBLISHED]: "default",
-  [REVIEW_STATUSES.HIDDEN]: "destructive",
-} as const;
-
-export const StatusBadge = ({ status }: { status: ReviewStatus }) => {
+export const ReviewStatusBadge = ({ status }: { status: ReviewStatus }) => {
   const { t } = useTranslation();
 
   return (
-    <Badge variant={STATUS_VARIANTS[status]}>
-      {t(`reviews.statuses.${status}`)}
-    </Badge>
+    <StatusBadge
+      name={t(`reviews.statuses.${status}`)}
+      color={REVIEW_STATUS_COLORS[status]}
+    />
   );
 };
 
@@ -29,7 +26,7 @@ export const AuthorCell = ({ review }: { review: Review }) => {
 
   return (
     <div className="flex flex-col">
-      <span>{review.authorName || "—"}</span>
+      <span className="font-medium">{review.authorName || "—"}</span>
       <span className="text-xs text-muted-foreground">
         {t(`reviews.badges.${review.authorBadge}`)}
       </span>
@@ -69,6 +66,10 @@ export const ReplyCell = ({ replyText }: { replyText: string | null }) => {
   const { t } = useTranslation();
 
   return (
-    <span>{replyText ? t("reviews.reply.yes") : t("reviews.reply.no")}</span>
+    <span
+      className={cn(replyText ? "text-green-600" : "text-muted-foreground")}
+    >
+      {replyText ? t("reviews.reply.yes") : t("reviews.reply.no")}
+    </span>
   );
 };

@@ -1488,10 +1488,12 @@
       "reply": "Ответ"
     },
     "filters": {
-      "status": "Статус",
-      "rating": "Оценка",
-      "has_reply": "Ответ",
-      "location": "Филиал"
+      "all_statuses": "Все статусы",
+      "all_ratings": "Все оценки",
+      "all_replies": "Все ответы",
+      "with_reply": "С ответом",
+      "without_reply": "Без ответа",
+      "all_locations": "Все филиалы"
     },
     "reply": {
       "yes": "Есть",

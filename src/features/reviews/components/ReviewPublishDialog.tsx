@@ -47,6 +47,7 @@ export const ReviewPublishDialog = ({
           </Button>
           <Button
             type="button"
+            className="bg-green-600 hover:bg-green-700 text-white"
             disabled={isPending}
             onClick={() =>
               publish(review.id, {
