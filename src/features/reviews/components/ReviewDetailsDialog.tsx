@@ -117,6 +117,13 @@ export const ReviewDetailsDialog = ({
             {replied && (
               <Row label={t("reviews.details.replied")}>{replied}</Row>
             )}
+            {review.replyText !== null && (
+              <Row label={t("reviews.details.reply_text")}>
+                <span className="whitespace-pre-line break-words">
+                  {review.replyText}
+                </span>
+              </Row>
+            )}
             {hidden && <Row label={t("reviews.details.hidden")}>{hidden}</Row>}
             {review.moderationReason && (
               <Row label={t("reviews.details.reason")}>

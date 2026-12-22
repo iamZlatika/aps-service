@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { ReviewDeleteReplyDialog } from "@/features/reviews/components/ReviewDeleteReplyDialog.tsx";
 import { ReviewHideDialog } from "@/features/reviews/components/ReviewHideDialog.tsx";
 import { ReviewReplyDialog } from "@/features/reviews/components/ReviewReplyDialog.tsx";
 import { useReviewActions } from "@/features/reviews/hooks/useReviewActions.ts";
@@ -15,9 +16,10 @@ interface ReviewRowActionsProps {
 
 export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
   const { t } = useTranslation();
-  const { deleteReply, publish, isPending } = useReviewActions();
+  const { publish, isPending } = useReviewActions();
   const [isReplying, setIsReplying] = useState(false);
   const [isHiding, setIsHiding] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   return (
     <div className="flex flex-wrap gap-2">
@@ -41,7 +43,7 @@ export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
           disabled={isPending}
           onClick={(e) => {
             e.stopPropagation();
-            deleteReply(review.id, { onSuccess: onDone });
+            setIsDeleting(true);
           }}
         >
           {t("reviews.actions.delete_reply")}
@@ -71,6 +73,13 @@ export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
         >
           {t("reviews.actions.hide")}
         </Button>
+      )}
+      {isDeleting && (
+        <ReviewDeleteReplyDialog
+          review={review}
+          onClose={() => setIsDeleting(false)}
+          onDone={onDone}
+        />
       )}
       {isReplying && (
         <ReviewReplyDialog

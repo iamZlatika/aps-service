@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { useReviewActions } from "@/features/reviews/hooks/useReviewActions.ts";
 import {
+  REPLY_MAX,
   type ReplyFormValues,
   type ReplySchema,
   replySchema,
@@ -37,6 +38,7 @@ export const ReviewReplyDialog = ({
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<ReplyFormValues, unknown, ReplySchema>({
     resolver: zodResolver(replySchema()),
@@ -77,9 +79,13 @@ export const ReviewReplyDialog = ({
             <Textarea
               id="review-reply-text"
               rows={6}
+              maxLength={REPLY_MAX}
               autoFocus
               {...register("text")}
             />
+            <p className="text-right text-xs text-muted-foreground">
+              {(watch("text") ?? "").length}/{REPLY_MAX}
+            </p>
             {errors.text && (
               <p className="text-sm text-destructive">{errors.text.message}</p>
             )}

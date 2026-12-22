@@ -1,8 +1,8 @@
 import i18next from "i18next";
 import { z } from "zod";
 
-const REPLY_MAX = 2000;
-const HIDE_REASON_MAX = 1000;
+export const REPLY_MAX = 2000;
+export const HIDE_REASON_MAX = 1000;
 
 export const replySchema = () =>
   z.object({

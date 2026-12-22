@@ -1,4 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useIsFetching,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import i18next from "i18next";
 import { toast } from "sonner";
 
@@ -21,6 +25,7 @@ type UseReviewActionsReturn = {
 
 export const useReviewActions = (): UseReviewActionsReturn => {
   const queryClient = useQueryClient();
+  const isRefetching = useIsFetching({ queryKey: queryKeys.reviews.all }) > 0;
 
   const done = (messageKey: string): void => {
     void queryClient.invalidateQueries({ queryKey: queryKeys.reviews.all });
@@ -55,6 +60,7 @@ export const useReviewActions = (): UseReviewActionsReturn => {
     publish: (id, options) => publishMutation.mutate(id, options),
     hide: hideMutation.mutate,
     isPending:
+      isRefetching ||
       replyMutation.isPending ||
       deleteReplyMutation.isPending ||
       publishMutation.isPending ||

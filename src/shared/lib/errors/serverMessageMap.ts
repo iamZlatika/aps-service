@@ -13,5 +13,14 @@ export function getSharedServerMessageMap(): Record<string, string> {
       i18next.t("validation.phone_invalid"),
     "The phone must belong to a supported Ukrainian mobile operator.":
       i18next.t("validation.phone_operator_invalid"),
+    "A reason is required to hide a review.": i18next.t(
+      "reviews.errors.reason_required",
+    ),
+    "Only a review awaiting moderation can be published.": i18next.t(
+      "reviews.errors.not_pending",
+    ),
+    "This review has already been hidden.": i18next.t(
+      "reviews.errors.already_hidden",
+    ),
   };
 }
