@@ -69,7 +69,14 @@ export const ReviewDetailsDialog = ({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent
+        className="max-h-[90vh] overflow-y-auto focus:outline-none sm:max-w-2xl"
+        // Focus the card itself, so that no button is outlined on open.
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          (event.currentTarget as HTMLElement).focus();
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{t("reviews.details.title")}</DialogTitle>
         </DialogHeader>

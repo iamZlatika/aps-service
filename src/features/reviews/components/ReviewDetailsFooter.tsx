@@ -44,7 +44,10 @@ export const ReviewDetailsFooter = ({
         {t(hasReply ? "reviews.actions.edit_reply" : "reviews.actions.reply")}
       </Button>
       {isPending && (
-        <Button onClick={() => onAction(REVIEW_ACTIONS.PUBLISH)}>
+        <Button
+          className="bg-green-600 hover:bg-green-700 text-white"
+          onClick={() => onAction(REVIEW_ACTIONS.PUBLISH)}
+        >
           {t("reviews.actions.publish")}
         </Button>
       )}
