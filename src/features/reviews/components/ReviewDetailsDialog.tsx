@@ -85,13 +85,15 @@ export const ReviewDetailsDialog = ({
           <div className="flex flex-col gap-2">
             {device && <Row label={t("reviews.details.device")}>{device}</Row>}
             <Row label={t("reviews.table.location")}>
-              {location?.name ?? (
+              {review.locationId === null ? (
                 <span>
                   —{" "}
                   <span className="text-muted-foreground">
                     {t("reviews.details.no_location")}
                   </span>
                 </span>
+              ) : (
+                (location?.name ?? `#${review.locationId}`)
               )}
             </Row>
           </div>
