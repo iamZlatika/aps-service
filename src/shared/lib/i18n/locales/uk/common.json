@@ -118,7 +118,8 @@
       "warehouse_categories": "Категорії складу",
       "storage_places": "Місця зберігання"
     },
-    "warehouse": "Склад"
+    "warehouse": "Склад",
+    "reviews": "Відгуки"
   },
   "errors": {
     "unknown": "Невідома помилка",
@@ -278,7 +279,8 @@
         "referrals": "Реферали",
         "statistics": "Статистика",
         "banking": "Банкінг",
-        "warehouse": "Склад"
+        "warehouse": "Склад",
+        "reviews": "Відгуки"
       },
       "orders_view": "Перегляд",
       "orders_manage": "Управління",
@@ -302,7 +304,8 @@
       "dictionaries_price_list_manage": "Прайс-лист (ред.)",
       "statistics_view": "Перегляд",
       "banking_view": "Перегляд",
-      "warehouse_manage": "Управління"
+      "warehouse_manage": "Управління",
+      "reviews_manage": "Управління"
     },
     "master_rate": "Ставка співробітника",
     "services_percent": "Відсоток за послуги",
@@ -1469,6 +1472,94 @@
     },
     "storagePlaces": {
       "noLocation": "Без офісу (загальне)"
+    }
+  },
+  "reviews": {
+    "title": "Відгуки",
+    "table": {
+      "created_at": "Дата",
+      "author": "Автор",
+      "order": "Замовлення",
+      "rating": "Оцінка",
+      "text": "Текст",
+      "location": "Філія",
+      "status": "Статус",
+      "reply": "Відповідь"
+    },
+    "filters": {
+      "all_statuses": "Усі статуси",
+      "all_ratings": "Усі оцінки",
+      "all_replies": "Усі відповіді",
+      "with_reply": "З відповіддю",
+      "without_reply": "Без відповіді",
+      "all_locations": "Усі філії"
+    },
+    "reply": {
+      "yes": "Є",
+      "no": "Немає"
+    },
+    "statuses": {
+      "pending": "На модерації",
+      "published": "Опубліковано",
+      "hidden": "Приховано"
+    },
+    "details": {
+      "title": "Відгук",
+      "device": "Пристрій",
+      "no_location": "філію не вказано — відгук видно лише в бекофісі, на сайті його немає",
+      "service": "Службова інформація",
+      "affects_rating": "Впливає на рейтинг",
+      "yes": "Так",
+      "no": "Ні",
+      "ip": "IP автора",
+      "replied": "Відповів",
+      "hidden": "Приховав",
+      "reason": "Причина",
+      "reply_text": "Відповідь",
+      "published": "Опубліковано"
+    },
+    "badges": {
+      "regular_customer": "Постійний клієнт",
+      "customer": "Клієнт",
+      "visitor": "Відвідувач"
+    },
+    "actions": {
+      "reply": "Відповісти",
+      "edit_reply": "Змінити відповідь",
+      "delete_reply": "Видалити відповідь",
+      "publish": "Опублікувати",
+      "hide": "Приховати",
+      "reply_success": "Відповідь збережено",
+      "delete_reply_success": "Відповідь видалено",
+      "publish_success": "Відгук опубліковано",
+      "hide_success": "Відгук приховано"
+    },
+    "reply_dialog": {
+      "title": "Відповісти на відгук",
+      "title_edit": "Змінити відповідь",
+      "text": "Текст відповіді",
+      "submit": "Зберегти відповідь"
+    },
+    "hide": {
+      "title": "Приховати відгук",
+      "irreversible": "Відгук зникне з сайту. Повернути його буде неможливо.",
+      "reason": "Причина приховування",
+      "submit": "Приховати"
+    },
+    "errors": {
+      "reason_required": "Потрібно вказати причину приховування відгуку",
+      "not_pending": "Опублікувати можна лише відгук, що очікує модерації",
+      "already_hidden": "Цей відгук уже приховано"
+    },
+    "delete_reply": {
+      "title": "Видалити відповідь?",
+      "description": "Відповідь буде видалено назавжди, відновити її не вийде. Ось текст, який буде втрачено.",
+      "submit": "Видалити відповідь"
+    },
+    "publish_dialog": {
+      "title": "Опублікувати відгук?",
+      "description": "Відгук одразу з'явиться на сайті. Скасувати публікацію не можна — лише приховати назавжди.",
+      "submit": "Опублікувати"
     }
   }
 }

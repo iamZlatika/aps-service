@@ -121,7 +121,8 @@
       "warehouse_categories": "Категории склада",
       "storage_places": "Места хранения"
     },
-    "warehouse": "Склад"
+    "warehouse": "Склад",
+    "reviews": "Отзывы"
   },
   "errors": {
     "unknown": "Неизвестная ошибка",
@@ -281,7 +282,8 @@
         "referrals": "Рефералы",
         "statistics": "Статистика",
         "banking": "Банкинг",
-        "warehouse": "Склад"
+        "warehouse": "Склад",
+        "reviews": "Отзывы"
       },
       "orders_view": "Просмотр",
       "orders_manage": "Управление",
@@ -305,7 +307,8 @@
       "dictionaries_price_list_manage": "Прайс-лист (ред.)",
       "statistics_view": "Просмотр",
       "banking_view": "Просмотр",
-      "warehouse_manage": "Управление"
+      "warehouse_manage": "Управление",
+      "reviews_manage": "Управление"
     },
     "master_rate": "Ставка сотрудника",
     "services_percent": "Процент за услуги",
@@ -1471,6 +1474,94 @@
     },
     "storagePlaces": {
       "noLocation": "Без офиса (общее)"
+    }
+  },
+  "reviews": {
+    "title": "Отзывы",
+    "table": {
+      "created_at": "Дата",
+      "author": "Автор",
+      "order": "Заказ",
+      "rating": "Оценка",
+      "text": "Текст",
+      "location": "Филиал",
+      "status": "Статус",
+      "reply": "Ответ"
+    },
+    "filters": {
+      "all_statuses": "Все статусы",
+      "all_ratings": "Все оценки",
+      "all_replies": "Все ответы",
+      "with_reply": "С ответом",
+      "without_reply": "Без ответа",
+      "all_locations": "Все филиалы"
+    },
+    "reply": {
+      "yes": "Есть",
+      "no": "Нет"
+    },
+    "statuses": {
+      "pending": "На модерации",
+      "published": "Опубликован",
+      "hidden": "Скрыт"
+    },
+    "details": {
+      "title": "Отзыв",
+      "device": "Устройство",
+      "no_location": "филиал не указан — отзыв виден только в бекофисе, на сайте его нет",
+      "service": "Служебная информация",
+      "affects_rating": "Влияет на рейтинг",
+      "yes": "Да",
+      "no": "Нет",
+      "ip": "IP автора",
+      "replied": "Ответил",
+      "hidden": "Скрыл",
+      "reason": "Причина",
+      "reply_text": "Ответ",
+      "published": "Опубликовано"
+    },
+    "badges": {
+      "regular_customer": "Постоянный клиент",
+      "customer": "Клиент",
+      "visitor": "Посетитель"
+    },
+    "actions": {
+      "reply": "Ответить",
+      "edit_reply": "Изменить ответ",
+      "delete_reply": "Удалить ответ",
+      "publish": "Опубликовать",
+      "hide": "Скрыть",
+      "reply_success": "Ответ сохранён",
+      "delete_reply_success": "Ответ удалён",
+      "publish_success": "Отзыв опубликован",
+      "hide_success": "Отзыв скрыт"
+    },
+    "reply_dialog": {
+      "title": "Ответить на отзыв",
+      "title_edit": "Изменить ответ",
+      "text": "Текст ответа",
+      "submit": "Сохранить ответ"
+    },
+    "hide": {
+      "title": "Скрыть отзыв",
+      "irreversible": "Отзыв исчезнет с сайта. Вернуть его будет нельзя.",
+      "reason": "Причина скрытия",
+      "submit": "Скрыть"
+    },
+    "errors": {
+      "reason_required": "Нужно указать причину скрытия отзыва",
+      "not_pending": "Опубликовать можно только отзыв, ожидающий модерации",
+      "already_hidden": "Этот отзыв уже скрыт"
+    },
+    "delete_reply": {
+      "title": "Удалить ответ?",
+      "description": "Ответ будет удалён навсегда, восстановить его не получится. Вот текст, который будет потерян.",
+      "submit": "Удалить ответ"
+    },
+    "publish_dialog": {
+      "title": "Опубликовать отзыв?",
+      "description": "Отзыв сразу появится на сайте. Отменить публикацию нельзя — только скрыть навсегда.",
+      "submit": "Опубликовать"
     }
   }
 }
