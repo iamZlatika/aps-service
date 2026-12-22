@@ -4,7 +4,9 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 import { useIsMobile } from "@/shared/hooks/useMobile";
 import {
   calculatePullDistance,
+  isHorizontalMove,
   isPullThresholdMet,
+  PULL_AXIS_SLOP_PX,
   PULL_MAX_DISTANCE_PX,
   PULL_THRESHOLD_PX,
   PULL_TO_REFRESH_STATUS,
@@ -40,7 +42,8 @@ export const usePullToRefresh = (
   const [status, setStatus] = useState<PullToRefreshStatus>(
     PULL_TO_REFRESH_STATUS.IDLE,
   );
-  const startYRef = useRef<number | null>(null);
+  const startRef = useRef<{ x: number; y: number } | null>(null);
+  const isPullingRef = useRef(false);
   const eligibleRef = useRef(false);
   const pullDistanceRef = useRef(0);
 
@@ -53,12 +56,28 @@ export const usePullToRefresh = (
       const isLocked = getComputedStyle(container).overflowY === "hidden";
       const isBlocked = isScrollableAncestorBlocking(e.target, container);
       eligibleRef.current = isAtTop && !isLocked && !isBlocked;
-      startYRef.current = eligibleRef.current ? e.touches[0].clientY : null;
+      isPullingRef.current = false;
+      const { clientX, clientY } = e.touches[0];
+      startRef.current = eligibleRef.current
+        ? { x: clientX, y: clientY }
+        : null;
     };
 
     const onTouchMove = (e: TouchEvent) => {
-      if (!eligibleRef.current || startYRef.current === null) return;
-      const deltaY = e.touches[0].clientY - startYRef.current;
+      if (!eligibleRef.current || startRef.current === null) return;
+      const deltaX = e.touches[0].clientX - startRef.current.x;
+      const deltaY = e.touches[0].clientY - startRef.current.y;
+
+      // preventDefault would also cancel native horizontal scrolling (tables,
+      // filter bars), so a sideways swipe must never be treated as a pull.
+      if (!isPullingRef.current && isHorizontalMove(deltaX, deltaY)) {
+        if (Math.abs(deltaX) >= PULL_AXIS_SLOP_PX) {
+          eligibleRef.current = false;
+          startRef.current = null;
+        }
+        return;
+      }
+
       const distance = calculatePullDistance(deltaY, PULL_MAX_DISTANCE_PX);
       pullDistanceRef.current = distance;
 
@@ -68,6 +87,7 @@ export const usePullToRefresh = (
         return;
       }
 
+      isPullingRef.current = true;
       e.preventDefault();
       setPullDistance(distance);
       setStatus(
@@ -86,7 +106,7 @@ export const usePullToRefresh = (
     const onTouchEnd = () => {
       if (!eligibleRef.current) return;
       eligibleRef.current = false;
-      startYRef.current = null;
+      startRef.current = null;
 
       if (isPullThresholdMet(pullDistanceRef.current, PULL_THRESHOLD_PX)) {
         setStatus(PULL_TO_REFRESH_STATUS.REFRESHING);
