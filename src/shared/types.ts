@@ -126,6 +126,24 @@ export const BANK_TRANSACTION_SOURCES = {
 export type BankTransactionSource =
   (typeof BANK_TRANSACTION_SOURCES)[keyof typeof BANK_TRANSACTION_SOURCES];
 
+export const REVIEW_STATUSES = {
+  PENDING: "pending",
+  PUBLISHED: "published",
+  HIDDEN: "hidden",
+} as const;
+
+export type ReviewStatus =
+  (typeof REVIEW_STATUSES)[keyof typeof REVIEW_STATUSES];
+
+export const REVIEW_AUTHOR_BADGES = {
+  REGULAR_CUSTOMER: "regular_customer",
+  CUSTOMER: "customer",
+  VISITOR: "visitor",
+} as const;
+
+export type ReviewAuthorBadge =
+  (typeof REVIEW_AUTHOR_BADGES)[keyof typeof REVIEW_AUTHOR_BADGES];
+
 export const WEEK_DAYS = [
   "mon",
   "tue",

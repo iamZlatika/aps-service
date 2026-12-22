@@ -132,6 +132,11 @@ export const queryKeys = {
     transactions: makeEntityKey(["banking"], "transactions"),
   },
 
+  reviews: {
+    all: ["reviews"] as const,
+    list: makeEntityKey(["reviews"], "list"),
+  },
+
   smsIntegration: {
     all: ["smsIntegration"] as const,
     balance: () => [...queryKeys.smsIntegration.all, "balance"] as const,

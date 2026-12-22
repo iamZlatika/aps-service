@@ -17,6 +17,7 @@ export const ABILITIES = {
   REFERRALS_MANAGE: "referrals_manage",
   STATISTICS_VIEW: "statistics_view",
   WAREHOUSE_MANAGE: "warehouse_manage",
+  REVIEWS_MANAGE: "reviews_manage",
 } as const;
 
 export type Ability = (typeof ABILITIES)[keyof typeof ABILITIES];
