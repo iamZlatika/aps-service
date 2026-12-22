@@ -279,7 +279,8 @@
         "referrals": "Реферали",
         "statistics": "Статистика",
         "banking": "Банкінг",
-        "warehouse": "Склад"
+        "warehouse": "Склад",
+        "reviews": "Відгуки"
       },
       "orders_view": "Перегляд",
       "orders_manage": "Управління",
@@ -303,7 +304,8 @@
       "dictionaries_price_list_manage": "Прайс-лист (ред.)",
       "statistics_view": "Перегляд",
       "banking_view": "Перегляд",
-      "warehouse_manage": "Управління"
+      "warehouse_manage": "Управління",
+      "reviews_manage": "Управління"
     },
     "master_rate": "Ставка співробітника",
     "services_percent": "Відсоток за послуги",
@@ -1486,7 +1488,8 @@
     "filters": {
       "status": "Статус",
       "rating": "Оцінка",
-      "has_reply": "Відповідь"
+      "has_reply": "Відповідь",
+      "location": "Філія"
     },
     "reply": {
       "yes": "Є",
@@ -1509,7 +1512,8 @@
       "replied": "Відповів",
       "hidden": "Приховав",
       "reason": "Причина",
-      "reply_text": "Відповідь"
+      "reply_text": "Відповідь",
+      "published": "Опубліковано"
     },
     "badges": {
       "regular_customer": "Постійний клієнт",
@@ -1548,6 +1552,11 @@
       "title": "Видалити відповідь?",
       "description": "Відповідь буде видалено назавжди, відновити її не вийде. Ось текст, який буде втрачено.",
       "submit": "Видалити відповідь"
+    },
+    "publish_dialog": {
+      "title": "Опублікувати відгук?",
+      "description": "Відгук одразу з'явиться на сайті. Скасувати публікацію не можна — лише приховати назавжди.",
+      "submit": "Опублікувати"
     }
   }
 }

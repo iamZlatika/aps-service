@@ -58,7 +58,11 @@ export const LocationCell = ({ locationId }: { locationId: number | null }) => {
   const { locations } = useReviewLocations();
   const location = locations.find((item) => item.id === locationId);
 
-  return <span>{location?.name ?? "—"}</span>;
+  return (
+    <span>
+      {locationId === null ? "—" : (location?.name ?? `#${locationId}`)}
+    </span>
+  );
 };
 
 export const ReplyCell = ({ replyText }: { replyText: string | null }) => {

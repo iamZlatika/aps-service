@@ -29,7 +29,9 @@ const Row = ({ label, children }: { label: string; children: ReactNode }) => (
     <span className="text-sm text-muted-foreground sm:w-40 sm:shrink-0">
       {label}
     </span>
-    <span className="text-sm break-words">{children}</span>
+    <span className="min-w-0 text-sm break-words [overflow-wrap:anywhere]">
+      {children}
+    </span>
   </div>
 );
 
@@ -86,6 +88,14 @@ export const ReviewDetailsDialog = ({
             {review.text}
           </p>
 
+          {review.replyText !== null && (
+            <div className="rounded-md border bg-muted/40 p-3">
+              <Row label={t("reviews.details.reply_text")}>
+                <span className="whitespace-pre-line">{review.replyText}</span>
+              </Row>
+            </div>
+          )}
+
           <div className="flex flex-col gap-2">
             {device && <Row label={t("reviews.details.device")}>{device}</Row>}
             <Row label={t("reviews.table.location")}>
@@ -114,15 +124,13 @@ export const ReviewDetailsDialog = ({
             {review.submittedIp && (
               <Row label={t("reviews.details.ip")}>{review.submittedIp}</Row>
             )}
+            {review.publishedAt && (
+              <Row label={t("reviews.details.published")}>
+                {formatDateTime(review.publishedAt)}
+              </Row>
+            )}
             {replied && (
               <Row label={t("reviews.details.replied")}>{replied}</Row>
-            )}
-            {review.replyText !== null && (
-              <Row label={t("reviews.details.reply_text")}>
-                <span className="whitespace-pre-line break-words">
-                  {review.replyText}
-                </span>
-              </Row>
             )}
             {hidden && <Row label={t("reviews.details.hidden")}>{hidden}</Row>}
             {review.moderationReason && (

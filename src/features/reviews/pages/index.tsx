@@ -24,7 +24,7 @@ const ReviewsPage = () => {
         titleKey="reviews.title"
         api={reviewsApi.list}
         queryKeyFn={queryKeys.reviews.list}
-        searchPlaceholder=""
+        searchPlaceholder="reviews.title"
         columns={buildReviewColumns()}
         filterBar={<ReviewsFilterBar />}
         extraFilterKeys={REVIEW_FILTER_KEYS}

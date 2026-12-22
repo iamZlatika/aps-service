@@ -282,7 +282,8 @@
         "referrals": "Рефералы",
         "statistics": "Статистика",
         "banking": "Банкинг",
-        "warehouse": "Склад"
+        "warehouse": "Склад",
+        "reviews": "Отзывы"
       },
       "orders_view": "Просмотр",
       "orders_manage": "Управление",
@@ -306,7 +307,8 @@
       "dictionaries_price_list_manage": "Прайс-лист (ред.)",
       "statistics_view": "Просмотр",
       "banking_view": "Просмотр",
-      "warehouse_manage": "Управление"
+      "warehouse_manage": "Управление",
+      "reviews_manage": "Управление"
     },
     "master_rate": "Ставка сотрудника",
     "services_percent": "Процент за услуги",
@@ -1488,7 +1490,8 @@
     "filters": {
       "status": "Статус",
       "rating": "Оценка",
-      "has_reply": "Ответ"
+      "has_reply": "Ответ",
+      "location": "Филиал"
     },
     "reply": {
       "yes": "Есть",
@@ -1511,7 +1514,8 @@
       "replied": "Ответил",
       "hidden": "Скрыл",
       "reason": "Причина",
-      "reply_text": "Ответ"
+      "reply_text": "Ответ",
+      "published": "Опубликовано"
     },
     "badges": {
       "regular_customer": "Постоянный клиент",
@@ -1550,6 +1554,11 @@
       "title": "Удалить ответ?",
       "description": "Ответ будет удалён навсегда, восстановить его не получится. Вот текст, который будет потерян.",
       "submit": "Удалить ответ"
+    },
+    "publish_dialog": {
+      "title": "Опубликовать отзыв?",
+      "description": "Отзыв сразу появится на сайте. Отменить публикацию нельзя — только скрыть навсегда.",
+      "submit": "Опубликовать"
     }
   }
 }

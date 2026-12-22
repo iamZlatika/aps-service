@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { ReviewDeleteReplyDialog } from "@/features/reviews/components/ReviewDeleteReplyDialog.tsx";
 import { ReviewHideDialog } from "@/features/reviews/components/ReviewHideDialog.tsx";
+import { ReviewPublishDialog } from "@/features/reviews/components/ReviewPublishDialog.tsx";
 import { ReviewReplyDialog } from "@/features/reviews/components/ReviewReplyDialog.tsx";
 import { useReviewActions } from "@/features/reviews/hooks/useReviewActions.ts";
 import type { Review } from "@/features/reviews/types.ts";
@@ -16,10 +17,11 @@ interface ReviewRowActionsProps {
 
 export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
   const { t } = useTranslation();
-  const { publish, isPending } = useReviewActions();
+  const { isPending } = useReviewActions();
   const [isReplying, setIsReplying] = useState(false);
   const [isHiding, setIsHiding] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
 
   return (
     <div className="flex flex-wrap gap-2">
@@ -55,7 +57,7 @@ export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
           disabled={isPending}
           onClick={(e) => {
             e.stopPropagation();
-            publish(review.id, { onSuccess: onDone });
+            setIsPublishing(true);
           }}
         >
           {t("reviews.actions.publish")}
@@ -75,25 +77,40 @@ export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
         </Button>
       )}
       {isDeleting && (
-        <ReviewDeleteReplyDialog
-          review={review}
-          onClose={() => setIsDeleting(false)}
-          onDone={onDone}
-        />
+        <div onClick={(e) => e.stopPropagation()}>
+          <ReviewDeleteReplyDialog
+            review={review}
+            onClose={() => setIsDeleting(false)}
+            onDone={onDone}
+          />
+        </div>
+      )}
+      {isPublishing && (
+        <div onClick={(e) => e.stopPropagation()}>
+          <ReviewPublishDialog
+            review={review}
+            onClose={() => setIsPublishing(false)}
+            onDone={onDone}
+          />
+        </div>
       )}
       {isReplying && (
-        <ReviewReplyDialog
-          review={review}
-          onClose={() => setIsReplying(false)}
-          onDone={onDone}
-        />
+        <div onClick={(e) => e.stopPropagation()}>
+          <ReviewReplyDialog
+            review={review}
+            onClose={() => setIsReplying(false)}
+            onDone={onDone}
+          />
+        </div>
       )}
       {isHiding && (
-        <ReviewHideDialog
-          review={review}
-          onClose={() => setIsHiding(false)}
-          onDone={onDone}
-        />
+        <div onClick={(e) => e.stopPropagation()}>
+          <ReviewHideDialog
+            review={review}
+            onClose={() => setIsHiding(false)}
+            onDone={onDone}
+          />
+        </div>
       )}
     </div>
   );

@@ -110,12 +110,17 @@ export const ReviewsFilterBar = () => {
         active={!!filters.location_id}
         onClear={() => setFilter("location_id", "")}
       >
-        <LocationCheckboxGroup
-          locations={locations}
-          value={locationId}
-          onChange={(id) => setFilter("location_id", id ? String(id) : "")}
-          clearable
-        />
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-sm text-muted-foreground">
+            {t("reviews.filters.location")}:
+          </span>
+          <LocationCheckboxGroup
+            locations={locations}
+            value={locationId}
+            onChange={(id) => setFilter("location_id", id ? String(id) : "")}
+            clearable
+          />
+        </div>
       </FilterSlot>
     </>
   );
