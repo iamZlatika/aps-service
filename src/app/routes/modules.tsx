@@ -12,6 +12,7 @@ import { ORDERS_ROUTES } from "@/features/orders/routes";
 import { PROFILE_ROUTES } from "@/features/profile/routes.ts";
 import { QUICK_ORDERS_ROUTES } from "@/features/quick-orders/routes.ts";
 import { REFERRALS_ROUTES } from "@/features/referrals/routes.ts";
+import { REVIEWS_ROUTES } from "@/features/reviews/routes.ts";
 import { ROLES_PERMISSIONS_ROUTES } from "@/features/roles-permissions/routes.ts";
 import { SMS_INTEGRATION_ROUTES } from "@/features/sms-integration/routes.ts";
 import { STATISTICS_ROUTES } from "@/features/statistics/routes.ts";
@@ -110,6 +111,7 @@ const WithdrawalRequestsPage = lazy(
 const OrderPaymentsReportPage = lazy(
   () => import("@/features/billing/pages/order-payments"),
 );
+const ReviewsPage = lazy(() => import("@/features/reviews/pages"));
 const BankingPage = lazy(() => import("@/features/banking/pages"));
 const SmsIntegrationPage = lazy(
   () => import("@/features/sms-integration/pages"),
@@ -340,6 +342,10 @@ export const modulesRoutes: RouteObject = {
     {
       path: WORKS_ROUTES.edit,
       element: <WorkEditPage />,
+    },
+    {
+      path: REVIEWS_ROUTES.root,
+      element: <ReviewsPage />,
     },
   ],
 };

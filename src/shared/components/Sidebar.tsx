@@ -26,6 +26,7 @@ import { DICTIONARIES_LINKS } from "@/features/dictionaries/navigation";
 import { ORDERS_LINKS } from "@/features/orders/navigation";
 import { QUICK_ORDERS_LINKS } from "@/features/quick-orders/navigation.ts";
 import { REFERRALS_LINKS } from "@/features/referrals/navigation.ts";
+import { REVIEWS_LINKS } from "@/features/reviews/navigation.ts";
 import { ROLES_PERMISSIONS_LINKS } from "@/features/roles-permissions/navigation.ts";
 import { SMS_INTEGRATION_LINKS } from "@/features/sms-integration/navigation.ts";
 import { STATISTICS_LINKS } from "@/features/statistics/navigation.ts";
@@ -174,6 +175,12 @@ export const Sidebar = memo(() => {
                 to={WORKS_LINKS.root()}
                 icon={Images}
                 label={t("sidebar.works")}
+                onClick={closeMobileSidebar}
+              />
+              <SidebarNavItem
+                to={REVIEWS_LINKS.root()}
+                icon={MessageSquare}
+                label={t("sidebar.reviews")}
                 onClick={closeMobileSidebar}
               />
               {can(ABILITIES.INTEGRATIONS_SMS_VIEW) && (

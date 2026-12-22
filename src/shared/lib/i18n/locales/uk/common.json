@@ -118,7 +118,8 @@
       "warehouse_categories": "Категорії складу",
       "storage_places": "Місця зберігання"
     },
-    "warehouse": "Склад"
+    "warehouse": "Склад",
+    "reviews": "Відгуки"
   },
   "errors": {
     "unknown": "Невідома помилка",
@@ -1469,6 +1470,37 @@
     },
     "storagePlaces": {
       "noLocation": "Без офісу (загальне)"
+    }
+  },
+  "reviews": {
+    "title": "Відгуки",
+    "table": {
+      "created_at": "Дата",
+      "author": "Автор",
+      "rating": "Оцінка",
+      "text": "Текст",
+      "location": "Філія",
+      "status": "Статус",
+      "reply": "Відповідь"
+    },
+    "filters": {
+      "status": "Статус",
+      "rating": "Оцінка",
+      "has_reply": "Відповідь"
+    },
+    "reply": {
+      "yes": "Є",
+      "no": "Немає"
+    },
+    "statuses": {
+      "pending": "На модерації",
+      "published": "Опубліковано",
+      "hidden": "Приховано"
+    },
+    "badges": {
+      "regular_customer": "Постійний клієнт",
+      "customer": "Клієнт",
+      "visitor": "Відвідувач"
     }
   }
 }

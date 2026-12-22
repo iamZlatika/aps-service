@@ -121,7 +121,8 @@
       "warehouse_categories": "Категории склада",
       "storage_places": "Места хранения"
     },
-    "warehouse": "Склад"
+    "warehouse": "Склад",
+    "reviews": "Отзывы"
   },
   "errors": {
     "unknown": "Неизвестная ошибка",
@@ -1471,6 +1472,37 @@
     },
     "storagePlaces": {
       "noLocation": "Без офиса (общее)"
+    }
+  },
+  "reviews": {
+    "title": "Отзывы",
+    "table": {
+      "created_at": "Дата",
+      "author": "Автор",
+      "rating": "Оценка",
+      "text": "Текст",
+      "location": "Филиал",
+      "status": "Статус",
+      "reply": "Ответ"
+    },
+    "filters": {
+      "status": "Статус",
+      "rating": "Оценка",
+      "has_reply": "Ответ"
+    },
+    "reply": {
+      "yes": "Есть",
+      "no": "Нет"
+    },
+    "statuses": {
+      "pending": "На модерации",
+      "published": "Опубликован",
+      "hidden": "Скрыт"
+    },
+    "badges": {
+      "regular_customer": "Постоянный клиент",
+      "customer": "Клиент",
+      "visitor": "Посетитель"
     }
   }
 }
