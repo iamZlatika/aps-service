@@ -9,6 +9,7 @@ import {
   Package,
   ShieldCheck,
   ShoppingCart,
+  Star,
   Users,
   Warehouse,
   Wrench,
@@ -179,7 +180,7 @@ export const Sidebar = memo(() => {
               />
               <SidebarNavItem
                 to={REVIEWS_LINKS.root()}
-                icon={MessageSquare}
+                icon={Star}
                 label={t("sidebar.reviews")}
                 onClick={closeMobileSidebar}
               />

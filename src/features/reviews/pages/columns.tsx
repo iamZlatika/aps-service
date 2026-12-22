@@ -13,8 +13,8 @@ import { type ColumnConfig } from "@/widgets/table/models/types.ts";
 const TEXT_PREVIEW_LENGTH = 40;
 
 const truncate = (text: string) =>
-  text.length > TEXT_PREVIEW_LENGTH
-    ? `${text.slice(0, TEXT_PREVIEW_LENGTH).trimEnd()}…`
+  Array.from(text).length > TEXT_PREVIEW_LENGTH
+    ? `${Array.from(text).slice(0, TEXT_PREVIEW_LENGTH).join("").trimEnd()}…`
     : text;
 
 export function buildReviewColumns(): ColumnConfig<Review>[] {

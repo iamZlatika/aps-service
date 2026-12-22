@@ -38,7 +38,11 @@ export const AuthorCell = ({ review }: { review: Review }) => {
 };
 
 export const RatingCell = ({ rating }: { rating: number }) => (
-  <div className="flex items-center gap-0.5" aria-label={String(rating)}>
+  <div
+    className="flex items-center gap-0.5"
+    role="img"
+    aria-label={String(rating)}
+  >
     {STARS.map((star) => (
       <Star
         key={star}
