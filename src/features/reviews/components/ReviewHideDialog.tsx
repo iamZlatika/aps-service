@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { TriangleAlert } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -55,9 +54,8 @@ export const ReviewHideDialog = ({
       >
         <DialogHeader>
           <DialogTitle>{t("reviews.hide.title")}</DialogTitle>
-          <DialogDescription className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm font-medium text-destructive">
-            <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <span>{t("reviews.hide.irreversible")}</span>
+          <DialogDescription>
+            {t("reviews.hide.irreversible")}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -81,6 +79,7 @@ export const ReviewHideDialog = ({
             <Textarea
               id="review-hide-reason"
               rows={4}
+              className="resize-none"
               maxLength={HIDE_REASON_MAX}
               autoFocus
               {...register("reason")}

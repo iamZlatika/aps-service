@@ -78,7 +78,8 @@ export const ReviewReplyDialog = ({
             </Label>
             <Textarea
               id="review-reply-text"
-              rows={6}
+              rows={5}
+              className="resize-none"
               maxLength={REPLY_MAX}
               autoFocus
               {...register("text")}
@@ -94,11 +95,7 @@ export const ReviewReplyDialog = ({
             <Button type="button" variant="outline" onClick={onClose}>
               {t("common.cancel")}
             </Button>
-            <Button
-              type="submit"
-              className="bg-green-600 hover:bg-green-700 text-white"
-              disabled={isPending}
-            >
+            <Button type="submit" disabled={isPending}>
               {t("reviews.reply_dialog.submit")}
             </Button>
           </DialogFooter>

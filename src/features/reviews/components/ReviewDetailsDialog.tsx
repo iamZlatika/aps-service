@@ -8,8 +8,9 @@ import {
   RatingCell,
   ReviewStatusBadge,
 } from "@/features/reviews/components/ReviewCells.tsx";
-import { ReviewRowActions } from "@/features/reviews/components/ReviewRowActions.tsx";
+import { ReviewDetailsFooter } from "@/features/reviews/components/ReviewDetailsFooter.tsx";
 import { useReviewLocations } from "@/features/reviews/hooks/useReviewLocations.ts";
+import type { ReviewAction } from "@/features/reviews/lib/constants.ts";
 import type { Review, ReviewUser } from "@/features/reviews/types.ts";
 import {
   Dialog,
@@ -22,6 +23,7 @@ import { formatDateTime } from "@/shared/lib/utils.ts";
 interface ReviewDetailsDialogProps {
   review: Review | null;
   onClose: () => void;
+  onAction: (action: ReviewAction) => void;
 }
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -41,6 +43,7 @@ const withDate = (user: ReviewUser | null, date: string | null) =>
 export const ReviewDetailsDialog = ({
   review,
   onClose,
+  onAction,
 }: ReviewDetailsDialogProps) => {
   const { t } = useTranslation();
   const { locations } = useReviewLocations();
@@ -66,7 +69,7 @@ export const ReviewDetailsDialog = ({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{t("reviews.details.title")}</DialogTitle>
         </DialogHeader>
@@ -143,9 +146,7 @@ export const ReviewDetailsDialog = ({
           </div>
 
           {can(ABILITIES.REVIEWS_MANAGE) && (
-            <div className="border-t pt-3">
-              <ReviewRowActions review={review} showLabels onDone={onClose} />
-            </div>
+            <ReviewDetailsFooter review={review} onAction={onAction} />
           )}
         </div>
       </DialogContent>
