@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { ABILITIES } from "@/features/auth/abilities.ts";
+import { useAuth } from "@/features/auth/hooks/useAuth.ts";
 import {
   AuthorCell,
   RatingCell,
   StatusBadge,
 } from "@/features/reviews/components/ReviewCells.tsx";
+import { ReviewRowActions } from "@/features/reviews/components/ReviewRowActions.tsx";
 import { useReviewLocations } from "@/features/reviews/hooks/useReviewLocations.ts";
 import type { Review, ReviewUser } from "@/features/reviews/types.ts";
 import {
@@ -39,6 +42,7 @@ export const ReviewDetailsDialog = ({
 }: ReviewDetailsDialogProps) => {
   const { t } = useTranslation();
   const { locations } = useReviewLocations();
+  const { can } = useAuth();
 
   if (!review) {
     return null;
@@ -122,6 +126,12 @@ export const ReviewDetailsDialog = ({
               </Row>
             )}
           </div>
+
+          {can(ABILITIES.REVIEWS_MANAGE) && (
+            <div className="border-t pt-3">
+              <ReviewRowActions review={review} onDone={onClose} />
+            </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>

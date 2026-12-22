@@ -1,0 +1,91 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import { ReviewHideDialog } from "@/features/reviews/components/ReviewHideDialog.tsx";
+import { ReviewReplyDialog } from "@/features/reviews/components/ReviewReplyDialog.tsx";
+import { useReviewActions } from "@/features/reviews/hooks/useReviewActions.ts";
+import type { Review } from "@/features/reviews/types.ts";
+import { Button } from "@/shared/components/ui/button.tsx";
+import { REVIEW_STATUSES } from "@/shared/types.ts";
+
+interface ReviewRowActionsProps {
+  review: Review;
+  onDone?: () => void;
+}
+
+export const ReviewRowActions = ({ review, onDone }: ReviewRowActionsProps) => {
+  const { t } = useTranslation();
+  const { deleteReply, publish, isPending } = useReviewActions();
+  const [isReplying, setIsReplying] = useState(false);
+  const [isHiding, setIsHiding] = useState(false);
+
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button
+        size="sm"
+        variant="outline"
+        disabled={isPending}
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsReplying(true);
+        }}
+      >
+        {review.replyText === null
+          ? t("reviews.actions.reply")
+          : t("reviews.actions.edit_reply")}
+      </Button>
+      {review.replyText !== null && (
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={isPending}
+          onClick={(e) => {
+            e.stopPropagation();
+            deleteReply(review.id, { onSuccess: onDone });
+          }}
+        >
+          {t("reviews.actions.delete_reply")}
+        </Button>
+      )}
+      {review.status === REVIEW_STATUSES.PENDING && (
+        <Button
+          size="sm"
+          disabled={isPending}
+          onClick={(e) => {
+            e.stopPropagation();
+            publish(review.id, { onSuccess: onDone });
+          }}
+        >
+          {t("reviews.actions.publish")}
+        </Button>
+      )}
+      {review.status !== REVIEW_STATUSES.HIDDEN && (
+        <Button
+          size="sm"
+          variant="destructive"
+          disabled={isPending}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsHiding(true);
+          }}
+        >
+          {t("reviews.actions.hide")}
+        </Button>
+      )}
+      {isReplying && (
+        <ReviewReplyDialog
+          review={review}
+          onClose={() => setIsReplying(false)}
+          onDone={onDone}
+        />
+      )}
+      {isHiding && (
+        <ReviewHideDialog
+          review={review}
+          onClose={() => setIsHiding(false)}
+          onDone={onDone}
+        />
+      )}
+    </div>
+  );
+};
