@@ -5,6 +5,7 @@ import { ABILITIES } from "@/features/auth/abilities.ts";
 import { useAuth } from "@/features/auth/hooks/useAuth.ts";
 import {
   AuthorCell,
+  OrderCell,
   RatingCell,
   ReviewStatusBadge,
 } from "@/features/reviews/components/ReviewCells.tsx";
@@ -107,6 +108,11 @@ export const ReviewDetailsDialog = ({
           )}
 
           <div className="flex flex-col gap-2">
+            {review.orderId !== null && (
+              <Row label={t("reviews.table.order")}>
+                <OrderCell review={review} />
+              </Row>
+            )}
             {device && <Row label={t("reviews.details.device")}>{device}</Row>}
             <Row label={t("reviews.table.location")}>
               {review.locationId === null ? (

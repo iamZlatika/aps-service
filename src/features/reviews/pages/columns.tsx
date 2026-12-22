@@ -1,6 +1,7 @@
 import {
   AuthorCell,
   LocationCell,
+  OrderCell,
   RatingCell,
   ReplyCell,
   ReviewStatusBadge,
@@ -33,6 +34,13 @@ export function buildReviewColumns(): ColumnConfig<Review>[] {
       labelKey: "reviews.table.author",
       sortable: false,
       renderCell: (_value, review) => <AuthorCell review={review} />,
+    },
+    {
+      key: "order",
+      field: "orderNumber",
+      labelKey: "reviews.table.order",
+      sortable: false,
+      renderCell: (_value, review) => <OrderCell review={review} />,
     },
     {
       key: "rating",

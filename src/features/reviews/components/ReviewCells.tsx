@@ -1,6 +1,9 @@
 import { Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
+import { CUSTOMERS_LINKS } from "@/features/customers/navigation.ts";
+import { ORDERS_LINKS } from "@/features/orders/navigation.ts";
 import { useReviewLocations } from "@/features/reviews/hooks/useReviewLocations.ts";
 import { REVIEW_STATUS_COLORS } from "@/features/reviews/lib/constants.ts";
 import type { Review } from "@/features/reviews/types.ts";
@@ -26,13 +29,36 @@ export const AuthorCell = ({ review }: { review: Review }) => {
 
   return (
     <div className="flex flex-col">
-      <span className="font-medium">{review.authorName || "—"}</span>
+      {review.customerId === null ? (
+        <span className="font-medium">{review.authorName || "—"}</span>
+      ) : (
+        <Link
+          to={CUSTOMERS_LINKS.detail(review.customerId)}
+          className="w-fit font-medium text-primary hover:underline"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {review.authorName || `#${review.customerId}`}
+        </Link>
+      )}
       <span className="text-xs text-muted-foreground">
         {t(`reviews.badges.${review.authorBadge}`)}
       </span>
     </div>
   );
 };
+
+export const OrderCell = ({ review }: { review: Review }) =>
+  review.orderId === null ? (
+    <span>—</span>
+  ) : (
+    <Link
+      to={ORDERS_LINKS.detail(review.orderId)}
+      className="whitespace-nowrap text-primary hover:underline"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {review.orderNumber ?? `#${review.orderId}`}
+    </Link>
+  );
 
 export const RatingCell = ({ rating }: { rating: number }) => (
   <div

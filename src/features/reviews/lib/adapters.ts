@@ -9,6 +9,7 @@ export function mapReviewDtoToReview(dto: ReviewDto): Review {
   return {
     id: dto.id,
     orderId: dto.order_id,
+    orderNumber: dto.order_number ?? null,
     customerId: dto.customer_id,
     locationId: dto.location_id,
     authorName: dto.author_name,

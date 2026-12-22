@@ -9,6 +9,7 @@ import {
 const baseDto: ReviewDto = {
   id: 1,
   order_id: 10,
+  order_number: "APS-0046-003041",
   customer_id: 20,
   location_id: 30,
   author_name: "Іван",
@@ -114,6 +115,7 @@ describe("mapReviewDtoToReview full mapping", () => {
     expect(mapReviewDtoToReview(dto)).toEqual({
       id: 1,
       orderId: 10,
+      orderNumber: "APS-0046-003041",
       customerId: 20,
       locationId: 30,
       authorName: "Іван",
@@ -165,6 +167,12 @@ describe("ReviewDtoSchema", () => {
       status: "pending",
     };
     expect(ReviewDtoSchema.safeParse(anonymous).success).toBe(true);
+  });
+
+  it("accepts a payload without the order number", () => {
+    const { order_number: _omitted, ...rest } = baseDto;
+    const dto = ReviewDtoSchema.parse(rest);
+    expect(mapReviewDtoToReview(dto).orderNumber).toBeNull();
   });
 
   it("rejects a payload missing a required field", () => {

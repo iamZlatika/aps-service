@@ -15,6 +15,7 @@ export type ReviewDevice = {
 export type Review = {
   id: number;
   orderId: number | null;
+  orderNumber: string | null;
   customerId: number | null;
   locationId: number | null;
   authorName: string;

@@ -18,6 +18,8 @@ const ReviewDeviceSnapshotDtoSchema = z.object({
 export const ReviewDtoSchema = z.object({
   id: z.number(),
   order_id: z.number().nullable(),
+  // Newer than the rest of the payload: a backend without it must not break the list.
+  order_number: z.string().nullish(),
   customer_id: z.number().nullable(),
   location_id: z.number().nullable(),
   author_name: z.string(),

@@ -1479,6 +1479,7 @@
     "table": {
       "created_at": "Дата",
       "author": "Автор",
+      "order": "Замовлення",
       "rating": "Оцінка",
       "text": "Текст",
       "location": "Філія",
