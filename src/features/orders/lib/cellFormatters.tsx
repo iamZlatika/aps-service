@@ -34,8 +34,8 @@ export const renderWrappedText = (
 
   return (
     <div className="flex flex-col">
-      <span>{line1}</span>
-      <span>{line2}</span>
+      <span className="truncate">{line1}</span>
+      <span className="truncate">{line2}</span>
     </div>
   );
 };
