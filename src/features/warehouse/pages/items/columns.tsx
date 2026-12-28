@@ -1,3 +1,4 @@
+import { renderWrappedText } from "@/features/orders/lib/cellFormatters.tsx";
 import { PhotoThumb } from "@/features/warehouse/components/PhotoThumb.tsx";
 import { StockQuantity } from "@/features/warehouse/components/StockQuantity.tsx";
 import type {
@@ -6,6 +7,9 @@ import type {
 } from "@/features/warehouse/types.ts";
 import { MoneyAmount } from "@/shared/components/common/MoneyAmount.tsx";
 import { type ColumnConfig } from "@/widgets/table/models/types.ts";
+
+const NAME_WRAP_AT = 40;
+const NAME_MAX_CHARS = 80;
 
 export function buildWarehouseItemColumns(): ColumnConfig<WarehouseItem>[] {
   return [
@@ -24,6 +28,11 @@ export function buildWarehouseItemColumns(): ColumnConfig<WarehouseItem>[] {
       field: "name",
       labelKey: "warehouse.table.name",
       sortable: true,
+      renderCell: (value) =>
+        renderWrappedText(value, {
+          wrapAt: NAME_WRAP_AT,
+          maxChars: NAME_MAX_CHARS,
+        }),
     },
     {
       key: "category",
